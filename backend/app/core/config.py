@@ -20,6 +20,16 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+asyncpg://crm_user:crm_password@localhost:5432/crm_hcp"
     DATABASE_URL_SYNC: str = "postgresql://crm_user:crm_password@localhost:5432/crm_hcp"
 
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def parse_database_url(cls, v):
+        if isinstance(v, str):
+            if v.startswith("postgres://"):
+                v = v.replace("postgres://", "postgresql+asyncpg://", 1)
+            elif v.startswith("postgresql://") and not v.startswith("postgresql+asyncpg://"):
+                v = v.replace("postgresql://", "postgresql+asyncpg://", 1)
+        return v
+
     # ── Groq AI ────────────────────────────────────────────────────
     GROQ_API_KEY: str = ""
     GROQ_MODEL: str = "gemma2-9b-it"
