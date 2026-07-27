@@ -1,10 +1,9 @@
-services:
+databases:
   # Managed PostgreSQL Database
-  - type: pgo
-    name: crm-hcp-db
+  - name: crm-hcp-db
     plan: free
-    version: 16
 
+services:
   # FastAPI Backend Service
   - type: web
     name: crm-hcp-backend
