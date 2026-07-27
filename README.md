@@ -1,285 +1,128 @@
-# AI-First CRM HCP Module — Log Interaction Screen
+<div align="center">
+  <img src="https://img.shields.io/badge/AI--First-CRM_HCP_Module-4F46E5?style=for-the-badge&logo=openai&logoColor=white" alt="Project Banner" />
+  <br/>
+  <h1>🚀 AI-Powered Healthcare Professional (HCP) CRM</h1>
+  <p>
+    <strong>A next-generation CRM experience where you just talk, and the AI does the typing.</strong>
+  </p>
+  
+  <p>
+    <img src="https://img.shields.io/badge/LangGraph-Agent-7c3aed?style=flat-square&logo=python" alt="LangGraph" />
+    <img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi" alt="FastAPI" />
+    <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react" alt="React" />
+    <img src="https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=flat-square&logo=tailwind-css" alt="Tailwind" />
+    <img src="https://img.shields.io/badge/Groq-gemma2--9b--it-f97316?style=flat-square&logo=groq" alt="Groq" />
+    <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql" alt="Postgres" />
+    <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker" alt="Docker" />
+  </p>
+</div>
 
-> **Production-ready AI-powered CRM** for pharmaceutical sales teams to log Healthcare Professional (HCP) interactions using natural language. The AI assistant auto-fills all form fields — no manual typing required.
+<hr/>
 
-![Architecture](https://img.shields.io/badge/LangGraph-Agent-7c3aed?style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square) ![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square) ![Groq](https://img.shields.io/badge/Groq-gemma2--9b--it-f97316?style=flat-square)
+## ✨ The Vision
+Traditional CRMs require pharmaceutical sales representatives to spend hours doing manual data entry. **This project changes that.** By utilizing a **LangGraph Agent** and the blazing-fast **Groq API**, users simply type or dictate natural language, and the AI automatically extracts, structures, and updates the CRM interface in real-time.
 
----
-
-## 📸 Application Screenshot
-
-Split-screen CRM application:
-- **Left (70%)** — HCP Interaction Form (AI-controlled, read-only)
-- **Right (30%)** — AI Assistant Chat with streaming responses and tool logs
-
----
-
-## 🏗️ Architecture
-
-```
-User Types Natural Language
-        │
-        ▼
-  React Frontend (Vite + Tailwind + Redux)
-        │ SSE Stream
-        ▼
-  FastAPI Backend (/api/v1/chat)
-        │
-        ▼
-  LangGraph Agent (StateGraph)
-    START → [agent_node] → [tools] → [state_update] → [agent_node] → END
-        │
-        ├── log_interaction      ← Extract & populate form
-        ├── edit_interaction     ← Patch specific fields
-        ├── summarize_interaction ← Generate CRM summary
-        ├── recommend_followup   ← Strategic follow-ups
-        └── search_hcp          ← HCP database lookup
-        │
-        ▼
-  Groq API (gemma2-9b-it)
-        │
-        ▼
-  PostgreSQL Database
-```
+## 📸 Interface Overview
+The application utilizes a highly productive split-screen architecture:
+- 📝 **Left Panel (70%)** — The **HCP Interaction Form**. Fully controlled by the AI, it remains read-only to the user.
+- 💬 **Right Panel (30%)** — The **AI Assistant Chat**. Engage in a natural conversation, see streaming responses, and watch the AI execute background tools live.
 
 ---
 
-## ⚡ Quick Start
+## 🧠 The AI Agent Architecture (LangGraph)
+The brain of the backend is a state-based LangGraph agent equipped with 5 specialized tools to handle the complexities of CRM management.
 
-### Prerequisites
-- Python 3.11+
-- Node.js 20+
-- PostgreSQL 14+ (or Docker)
-- Groq API Key ([get one free](https://console.groq.com))
+| Tool Name | Trigger Example | What it does |
+|-----------|-----------------|--------------|
+| ✍️ `log_interaction` | *"I met Dr. Smith today..."* | Extracts entities and populates the entire JSON form. |
+| 🔄 `edit_interaction` | *"Change sentiment to positive"* | Patches specific fields without touching the rest. |
+| 📊 `summarize_interaction` | *"Give me a summary"* | Generates a professional CRM compliance paragraph. |
+| 🎯 `recommend_followup` | *"What's next?"* | Suggests 3-5 prioritized follow-up actions. |
+| 🔍 `search_hcp` | *"Who is Dr. Smith?"* | Performs a database lookup for HCP history and profiles. |
 
-### 1. Clone & Environment Setup
+---
 
+## ⚡ Quick Start & Deployment
+
+### 🐳 The Easiest Way: Docker (Recommended)
+You don't need to install Python or Node.js manually. You just need Docker installed.
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/choudhary328/CRM_HCP.git
+   cd CRM_HCP
+   ```
+2. **Configure your Environment:**
+   Create a `.env` file in the root directory (you can copy from `.env.example`).
+   ```env
+   GROQ_API_KEY=your_free_api_key_here
+   ```
+3. **Launch the Stack:**
+   ```bash
+   docker compose up -d --build
+   ```
+4. **Access the Application:**
+   - 💻 Frontend: [http://localhost:3000](http://localhost:3000)
+   - 🔌 Backend API: [http://localhost:8000](http://localhost:8000)
+   - 📖 API Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+---
+
+### 🛠️ Manual Installation (For Local Development)
+
+#### 1. Database Setup
 ```bash
-git clone <repo-url>
-cd CRM_HCP
-
-# Copy env file and fill in your values
-cp .env.example .env
-# Edit .env: Add your GROQ_API_KEY
+# Run Postgres via Docker quickly
+docker compose up postgres -d
 ```
+*(Tables will auto-create on backend startup)*
 
-### 2. Backend Setup
-
+#### 2. Backend Setup
 ```bash
 cd backend
-
-# Create virtual environment
 python -m venv venv
-venv\Scripts\activate          # Windows
-# source venv/bin/activate     # Linux/Mac
-
-# Install dependencies
+# Activate the venv (Windows: venv\Scripts\activate, Mac/Linux: source venv/bin/activate)
 pip install -r requirements.txt
-
-# Start the FastAPI server
 uvicorn app.main:app --reload --port 8000
 ```
 
-Backend runs at: http://localhost:8000
-API docs at: http://localhost:8000/docs
-
-### 3. Frontend Setup
-
+#### 3. Frontend Setup
 ```bash
 cd frontend
-
-# Install dependencies
 npm install
-
-# Start the dev server
 npm run dev
 ```
 
-Frontend runs at: http://localhost:5173
+---
 
-### 4. Database Setup
+## 🎬 Try this 10-Minute Demo Script
 
-**Option A: Using Docker (recommended)**
-```bash
-# From project root
-docker-compose up postgres -d
+Want to see the magic? Type these commands into the AI chat interface sequentially:
 
-# Tables auto-create on backend startup
-```
+1. **Initial Log:** 
+   > *"Today I met Dr. Sarah Smith at City Hospital. We discussed Product X efficacy and safety data. The sentiment was very positive. I shared clinical study brochures and Product X 10mg samples."*
+   *(Watch the form auto-fill!)*
+2. **Correction:** 
+   > *"Actually, the sentiment was just neutral, can you update that?"*
+   *(Watch only the sentiment field update)*
+3. **Actionable Insights:** 
+   > *"What follow-up actions do you recommend?"*
+4. **Data Export:** 
+   > *"Generate a professional CRM summary of this interaction."*
 
-**Option B: Manual PostgreSQL**
-```bash
-# Connect to PostgreSQL and run:
-psql -U postgres
-CREATE DATABASE crm_hcp;
-CREATE USER crm_user WITH PASSWORD 'crm_password';
-GRANT ALL PRIVILEGES ON DATABASE crm_hcp TO crm_user;
-\c crm_hcp
-\i schema.sql
-```
+Hit **Save Interaction** at the top when you are done!
 
 ---
 
-## 🐳 Docker Deployment
+## 🏗️ Tech Stack Deep Dive
 
-```bash
-# Run the entire stack with Docker Compose
-cp .env.example .env
-# Edit .env: Set GROQ_API_KEY
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Redux Toolkit, Lucide Icons.
+- **Backend:** Python 3.11, FastAPI, SQLAlchemy (Async).
+- **AI Framework:** LangGraph 0.2, LangChain.
+- **LLM Provider:** Groq (Model: `gemma2-9b-it`).
+- **Database:** PostgreSQL 16.
+- **Streaming:** Server-Sent Events (SSE) for zero-latency token streaming.
 
-docker-compose up -d
-
-# Services:
-# - Frontend:  http://localhost:3000
-# - Backend:   http://localhost:8000
-# - Postgres:  localhost:5432
-```
-
----
-
-## 🎯 5 LangGraph Tools
-
-| # | Tool | Trigger | Output |
-|---|------|---------|--------|
-| 1 | `log_interaction` | "I met Dr. Smith..." | Fully populated form JSON |
-| 2 | `edit_interaction` | "Change name to Dr. John" | Patch JSON (changed fields only) |
-| 3 | `summarize_interaction` | "Generate summary" | Professional CRM paragraph |
-| 4 | `recommend_followup` | "What should I do next?" | Prioritized action list |
-| 5 | `search_hcp` | "Show Dr. Smith profile" | HCP profile + history |
-
----
-
-## 🎬 Demo Script (10 minutes)
-
-### Step 1: Log a new interaction (2 min)
-Type in the AI chat:
-> *"Today I met Dr. Smith at City Hospital. We discussed Product X efficacy and safety data. The sentiment was very positive. I shared clinical study brochures and Product X 10mg samples."*
-
-**Expected**: Form auto-fills with HCP name, date (today), topics, sentiment (positive), materials, and samples.
-
-### Step 2: Edit an interaction (1 min)
-Type in the AI chat:
-> *"Sorry, the doctor's name should be Dr. Sarah Smith and the sentiment was actually neutral."*
-
-**Expected**: Only `hcp_name` and `sentiment` update. All other fields unchanged.
-
-### Step 3: Generate summary (1.5 min)
-Type:
-> *"Generate a professional CRM summary of this interaction."*
-
-**Expected**: Professional paragraph describing the meeting.
-
-### Step 4: Get follow-up recommendations (1.5 min)
-Type:
-> *"What follow-up actions do you recommend?"*
-
-**Expected**: 3-5 prioritized recommendations with timelines.
-
-### Step 5: Search HCP (1 min)
-Type:
-> *"Show me Dr. Smith's profile and previous interactions."*
-
-**Expected**: HCP profile card with specialty, hospital, and interaction history.
-
-### Step 6: Save to database (1 min)
-Click the **Save Interaction** button in the header.
-
----
-
-## 📁 Project Structure
-
-```
-CRM_HCP/
-├── backend/
-│   ├── app/
-│   │   ├── main.py              ← FastAPI entry point
-│   │   ├── core/config.py       ← App settings
-│   │   ├── database/            ← SQLAlchemy async engine
-│   │   ├── models/              ← ORM models (HCP, Interaction, Chat)
-│   │   ├── schemas/             ← Pydantic schemas
-│   │   ├── tools/               ← 5 LangGraph tools
-│   │   │   ├── log_interaction.py
-│   │   │   ├── edit_interaction.py
-│   │   │   ├── summarize_interaction.py
-│   │   │   ├── recommend_followup.py
-│   │   │   └── search_hcp.py
-│   │   ├── graph/               ← LangGraph agent
-│   │   │   ├── state.py         ← InteractionState
-│   │   │   └── agent.py         ← StateGraph definition
-│   │   ├── prompts/             ← Production prompts
-│   │   └── api/                 ← FastAPI routers
-│   ├── tests/test_tools.py      ← Unit tests
-│   ├── requirements.txt
-│   └── Dockerfile
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── InteractionForm.tsx  ← Left panel (70%)
-│   │   │   ├── ChatPanel.tsx        ← Right panel (30%)
-│   │   │   ├── ToolExecutionLog.tsx ← Tool event display
-│   │   │   ├── Header.tsx
-│   │   │   └── TypingIndicator.tsx
-│   │   ├── redux/               ← Redux Toolkit store
-│   │   │   └── slices/          ← interaction, chat, tool slices
-│   │   ├── services/
-│   │   │   ├── chatService.ts   ← SSE stream consumer → Redux dispatch
-│   │   │   └── api.ts           ← Axios REST client
-│   │   ├── types/index.ts       ← TypeScript types
-│   │   └── pages/LogInteraction.tsx
-│   └── Dockerfile
-│
-├── schema.sql                   ← PostgreSQL DDL
-├── docker-compose.yml
-├── .env.example
-└── README.md
-```
-
----
-
-## 🧪 Running Tests
-
-```bash
-cd backend
-pytest tests/ -v --tb=short
-```
-
----
-
-## 🔑 Environment Variables
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `GROQ_API_KEY` | ✅ Yes | Your Groq API key |
-| `GROQ_MODEL` | No | Default: `gemma2-9b-it` |
-| `DATABASE_URL` | No | PostgreSQL async URL |
-| `VITE_API_BASE_URL` | No | Backend URL (default: localhost:8000) |
-
----
-
-## 🏛️ Key Design Decisions
-
-1. **Server-Sent Events (SSE)** for streaming — lightweight, no WebSocket overhead
-2. **InjectedState** in LangGraph — tools access graph state without polluting tool signatures
-3. **Redux Toolkit** with `updateInteraction` + `patchInteraction` — clean separation between full update and patch
-4. **Form is read-only** — enforced at UI level by design (no input elements)
-5. **State Update Node** in LangGraph — dedicated node for merging tool output into form_data
-6. **Groq gemma2-9b-it** — fast, accurate, supports tool calling
-
----
-
-## 📊 Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Frontend | React 18, TypeScript, Vite, Tailwind CSS, Redux Toolkit |
-| Backend | Python 3.11, FastAPI, Uvicorn |
-| AI Framework | LangGraph 0.2, LangChain |
-| LLM | Groq API — gemma2-9b-it |
-| Database | PostgreSQL 16, SQLAlchemy (async) |
-| Streaming | Server-Sent Events (SSE) |
-| Fonts | Inter (Google Fonts) |
-
----
-
-*Built for the AI-First CRM HCP Module assignment.*
+<div align="center">
+  <p><i>Designed and Built for the Modern Pharmaceutical Sales Workflow</i></p>
+</div>
