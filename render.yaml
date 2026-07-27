@@ -1,0 +1,22 @@
+services:
+  # Managed PostgreSQL Database
+  - type: pgo
+    name: crm-hcp-db
+    plan: free
+    version: 16
+
+  # FastAPI Backend Service
+  - type: web
+    name: crm-hcp-backend
+    env: python
+    plan: free
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: crm-hcp-db
+          property: connectionString
+      - key: GROQ_API_KEY
+        sync: false # User must set this manually in Render Dashboard

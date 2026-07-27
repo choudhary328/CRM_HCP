@@ -68,6 +68,31 @@ You don't need to install Python or Node.js manually. You just need Docker insta
 
 ---
 
+### ☁️ Cloud Hosting Deployment (Vercel & Render)
+
+You can host this project online for free! 
+We have pre-configured `render.yaml` and `vercel.json` for automatic deployment.
+
+**1. Deploy the Backend & Database (Render)**
+- Go to [Render Dashboard](https://dashboard.render.com/blueprints).
+- Click **New > Blueprint**.
+- Connect this GitHub repository.
+- Render will automatically create the PostgreSQL Database and FastAPI Web Service.
+- *Important:* Go to your Web Service settings in Render and manually add the `GROQ_API_KEY` environment variable.
+- Once deployed, copy your Render Web Service URL (e.g., `https://crm-hcp-backend.onrender.com`).
+
+**2. Deploy the Frontend (Vercel)**
+- Go to [Vercel Dashboard](https://vercel.com/new).
+- Import this GitHub repository.
+- Ensure the Framework Preset is set to **Vite**.
+- Root Directory: `frontend`
+- Add Environment Variable:
+  - Name: `VITE_API_BASE_URL`
+  - Value: `[YOUR_RENDER_WEB_SERVICE_URL]`
+- Click **Deploy**!
+
+---
+
 ### 🛠️ Manual Installation (For Local Development)
 
 #### 1. Database Setup
