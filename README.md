@@ -17,6 +17,14 @@
   </p>
 </div>
 
+<div align="center">
+  <h3>🟢 Live Demo</h3>
+  <p>
+    <strong>Backend API:</strong> <a href="https://crm-hcp-backend-ar0t.onrender.com/docs">https://crm-hcp-backend-ar0t.onrender.com/docs</a><br/>
+    <strong>Frontend App:</strong> <i>(Deploying to Vercel...)</i>
+  </p>
+</div>
+
 <hr/>
 
 ## ✨ The Vision
@@ -88,7 +96,7 @@ We have pre-configured `render.yaml` and `vercel.json` for automatic deployment.
 - Root Directory: `frontend`
 - Add Environment Variable:
   - Name: `VITE_API_BASE_URL`
-  - Value: `[YOUR_RENDER_WEB_SERVICE_URL]`
+  - Value: `https://crm-hcp-backend-ar0t.onrender.com`
 - Click **Deploy**!
 
 ---
